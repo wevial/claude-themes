@@ -4,7 +4,7 @@ Themes for the Claude desktop and mobile apps, each one a Claude Code plugin.
 
 ## Pink slip
 
-A white chat column on bubblegum pink, black ink and cyan accents. Beside the column, two soft bands of colored smoke drift slowly under a fine, static film grain: cyan, yellow and white over pink in light mode, rainbow over warm black in dark mode. The smoke stops when Reduce motion is on.
+A white chat column on bubblegum pink, black ink and cyan accents. Beside the column, two soft bands of colored smoke lie under a fine film grain: cyan, yellow and white over pink in light mode, rainbow over warm black in dark mode. The backdrop is still, so it costs nothing at idle.
 
 ## Install
 

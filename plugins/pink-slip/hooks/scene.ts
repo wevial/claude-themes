@@ -1,10 +1,12 @@
 // The Pink slip backdrop: a haze after spectra's haze background, redrawn
 // for a CSS-only SVG. Two soft bands of smoke, each a row of overlapping
-// radial-gradient blobs, lean across the ground, drift slowly and cycle
-// through colors, fading toward the bottom, under a fine film grain. Light
-// mode: cyan, yellow and white smoke over the subdued pink. Dark mode: rainbow
-// smoke over warm black. Gradients and a tiled grain rather than blur or noise
-// filters, so the frame stays cheap to repaint.
+// radial-gradient blobs, lean across the ground, fading toward the bottom,
+// under a fine film grain. Light mode: cyan, yellow and white smoke over the
+// subdued pink. Dark mode: rainbow smoke over warm black.
+//
+// Static on purpose: the desktop redraws an animated SVG backdrop whole on
+// every frame while any animation runs, even a stepped one, which kept the
+// renderer near a full core at idle.
 const BLOB_X = [-120, 180, 480, 780, 1080, 1380, 1680]
 
 // Film grain: one tile of scattered specks, half dark and half light, from a
@@ -41,35 +43,22 @@ export const SCENE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 
 <style>
   .base{fill:#f6aecd}
   .fade{stop-color:#f6aecd}
-  .a{stop-color:#3fdcf7;animation:lightA 70s linear infinite}
-  .b{stop-color:#fff3a0;animation:lightB 90s linear infinite}
-  .c{stop-color:#ffffff;animation:lightC 80s linear infinite}
-  @keyframes lightA{0%,100%{stop-color:#3fdcf7}33%{stop-color:#fff3a0}66%{stop-color:#ff6fb8}}
-  @keyframes lightB{0%,100%{stop-color:#fff3a0}33%{stop-color:#ffffff}66%{stop-color:#3fdcf7}}
-  @keyframes lightC{0%,100%{stop-color:#ffffff}33%{stop-color:#7fe8fa}66%{stop-color:#fff3a0}}
+  .a{stop-color:#3fdcf7}
+  .b{stop-color:#fff3a0}
+  .c{stop-color:#ffffff}
   @media (prefers-color-scheme: dark){
     .base{fill:#0a0710}
     .fade{stop-color:#0a0710}
-    .a{stop-color:#6a2fb8;animation:darkA 70s linear infinite}
-    .b{stop-color:#f06a9a;animation:darkB 90s linear infinite}
-    .c{stop-color:#f08a3c;animation:darkC 80s linear infinite}
-    @keyframes darkA{0%,100%{stop-color:#6a2fb8}25%{stop-color:#1a7f8c}50%{stop-color:#2f6fe0}75%{stop-color:#d65270}}
-    @keyframes darkB{0%,100%{stop-color:#f06a9a}25%{stop-color:#6a2fb8}50%{stop-color:#55b5a6}75%{stop-color:#f08a3c}}
-    @keyframes darkC{0%,100%{stop-color:#f08a3c}25%{stop-color:#d65270}50%{stop-color:#9b5cff}75%{stop-color:#1a7f8c}}
+    .a{stop-color:#6a2fb8}
+    .b{stop-color:#f06a9a}
+    .c{stop-color:#f08a3c}
   }
-  .back{animation:driftBack 46s ease-in-out infinite alternate}
-  .front{animation:driftFront 34s ease-in-out infinite alternate}
-  @keyframes driftBack{from{transform:translate(-60px,-20px)}to{transform:translate(70px,30px)}}
-  @keyframes driftFront{from{transform:translate(80px,25px)}to{transform:translate(-70px,-30px)}}
-  .breathe{animation:breathe 22s ease-in-out infinite alternate}
-  @keyframes breathe{from{opacity:.75}to{opacity:1}}
   .gd{fill:#3a1028;opacity:.09}
   .gl{fill:#ffffff;opacity:.13}
   @media (prefers-color-scheme: dark){
     .gd{fill:#000000;opacity:.18}
     .gl{fill:#fff4ea;opacity:.05}
   }
-  @media (prefers-reduced-motion: reduce){*{animation:none!important}}
 </style>
 <defs>
   <radialGradient id="ga"><stop offset="0" class="a" stop-opacity=".85"/><stop offset=".55" class="a" stop-opacity=".35"/><stop offset="1" class="a" stop-opacity="0"/></radialGradient>
@@ -81,8 +70,8 @@ export const SCENE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 
   </linearGradient>
 </defs>
 <rect class="base" width="1600" height="1000"/>
-<g transform="translate(800 330) rotate(-14) translate(-800 0)"><g class="back breathe">${band(['ga', 'gb'])}</g></g>
-<g transform="translate(800 560) rotate(-22) translate(-800 0)"><g class="front">${band(['gb', 'gc'])}</g></g>
+<g transform="translate(800 330) rotate(-14) translate(-800 0)">${band(['ga', 'gb'])}</g>
+<g transform="translate(800 560) rotate(-22) translate(-800 0)">${band(['gb', 'gc'])}</g>
 <rect width="1600" height="1000" fill="url(#fadeDown)"/>
 <rect width="1600" height="1000" fill="url(#grain)"/>
 </svg>`

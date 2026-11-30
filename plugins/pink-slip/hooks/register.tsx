@@ -3,7 +3,7 @@ import type { Register, ThemeSetArgs } from 'claude-code'
 import { makeColors } from './make-colors.js'
 import { SCENE } from './scene.js'
 
-// A bold poster: a white chat column with a slow haze of colored smoke on
+// A bold poster: a white chat column with a haze of colored smoke on
 // either side, black ink and cyan accents.
 // Dark mode is the same poster printed on black, with plum sidebars.
 const { theme, problems } = makeColors({
@@ -66,6 +66,6 @@ export const register: Register = on => {
     }
     const { Svg } = $.ui.resolve(e)
 
-    return <Svg source={SCENE} alt="Two soft bands of colored smoke drifting across a pink ground" isInteractive />
+    return <Svg source={SCENE} alt="Two soft bands of colored smoke across a pink ground" />
   })
 }
